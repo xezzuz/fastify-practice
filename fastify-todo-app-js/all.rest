@@ -1,0 +1,74 @@
+### SIGNUP - Create a new user
+POST http://localhost:3000/api/auth/signup
+Content-Type: application/json
+
+{
+  "username": "xezzuz",
+  "password": "15987532468Nn*"
+}
+
+###
+
+### LOGIN - Get a JWT token
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "xezzuz",
+  "password": "15987532468Nn*"
+}
+
+###
+
+### COPY the token from the previous response and paste it below
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJpYXQiOjE3NDc5Mjk0MDZ9.IUGny7ZEm-ARbcXGdyKlz4CWHGgpwH1SbW9bvMQQie0
+@token1 = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoyLCJpYXQiOjE3NDc5Mjk0MjV9.sMBDgIsg1j9qUGgFHL9klt0wVg3qhaRhaX7m61x9W64
+
+###
+
+### GET Todos (should be empty at first)
+GET http://localhost:3000/api/todos
+Authorization: Bearer {{token}}
+
+###
+
+### CREATE a new Todo
+POST http://localhost:3000/api/todos
+Content-Type: application/json
+Authorization: Bearer {{token1}}
+
+{
+  "title": "machi_3zoz",
+  "completed": false
+}
+
+###
+
+### GET Todos again (should include the new one)
+GET http://localhost:3000/api/todos
+Authorization: Bearer {{token}}
+
+###
+
+### UPDATE the Todo (replace ID with the real ID)
+PUT http://localhost:3000/api/todos/1
+Content-Type: application/json
+Authorization: Bearer {{token1}}
+
+{
+  "title": "3zoz",
+  "completed": false
+}
+
+###
+
+### DELETE the Todo
+DELETE http://localhost:3000/api/todos/1
+Authorization: Bearer {{token1}}
+
+###
+
+### GET Todos again (should be empty again)
+GET http://localhost:3000/api/todos/1
+Authorization: Bearer {{token1}}
